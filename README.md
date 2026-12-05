@@ -34,9 +34,9 @@ minikube start --nodes 3 --cni=calico --cpus 2 --memory 2200
 |------|-------|--------|--------|
 | 1 | Multi-container Pods (Init Container & Sidecar) | [Task-1](./Task-1) | Done |
 | 2 | FastAPI + MySQL with ConfigMap, Secret & Ingress | [Task-2](./Task-2) | Done |
-| 3 | _to be added_ | Task-3 | Pending |
-| 4 | _to be added_ | Task-3 | Pending |
-| 5 | _to be added_ | Task-3 | Pending |
+| 3 | MySQL Read Replicas, RBAC, NetworkPolicy & Helm | [Task-3](./Task-3) | Done |
+| 4 | MySQL Read Replicas, RBAC, NetworkPolicy & Helm | [Task-3](./Task-3) | Done |
+| 5 | _to be added_ | Task-5 | Pending |
 
 ## Task 1 Summary
 
