@@ -67,55 +67,55 @@ The private key `dev-user.key` and the certificate `dev-user.crt` are **not** up
 ## Screenshots
 
 ### 1. Cluster: 3 nodes Ready and Calico
-![cluster](images/31.png)
+![cluster](images/31.PNG)
 
 ### 2. task3 images loaded into minikube
-![images](images/31.png)
+![images](images/32.PNG)
 
 ### 3. Certificate request approved and issued
-![csr](images/03-csr.png)
+![csr](images/33.PNG)
 
 ### 4. Role and bindings, and permission tests
-![rbac](images/04-rbac.png)
+![rbac](images/34.PNG)
 
 ### 5. kubeconfig context and `auth whoami`
-![kubeconfig](images/05-kubeconfig.png)
+![kubeconfig](images/35.PNG)
 
 ### 6. `helm lint` and `helm template`
-![helm-lint](images/06-helm-lint.png)
+![helm-lint](images/36.PNG)
 
 ### 7. Pods running after `helm install`
-![pods](images/07-pods.png)
+![pods](images/37.PNG)
 
 ### 8. `helm list` and `helm status`
-![helm-status](images/08-helm-status.png)
+![helm-status](images/38.PNG)
 
 ### 9. Identity and rights (checks 1 to 3)
-![identity](images/09-identity.png)
+![identity](images/39.PNG)
 
 ### 10. Objects (check 5)
-![objects](images/10-objects.png)
+![objects](images/310.PNG)
 
 ### 11. Replicas and images (check 6)
-![deployments](images/11-deployments.png)
+![deployments](images/310.PNG)
 
 ### 12. Data folders on `minikube-m02` (check 7)
-![folders](images/12-folders.png)
+![folders](images/312.PNG)
 
 ### 13. Replication and read-only replica (checks 8 and 9)
-![replication](images/13-replication.png)
+![replication](images/313.PNG)
 
 ### 14. App configuration and `/api/info` (checks 10 and 11)
-![config](images/14-config-info.png)
+![config](images/314.PNG)
 
 ### 15. Write and read through the Ingress (check 12)
-![write-read](images/15-write-read.png)
+![write-read](images/315.PNG)
 
 ### 16. NetworkPolicy: app connects, other Pod times out (checks 13 and 14)
-![netpol](images/16-netpol.png)
+![netpol](images/316.PNG)
 
 ### 17. Helm upgrade to 3 replicas (check 15)
-![upgrade](images/17-upgrade.png)
+![upgrade](images/317.PNG)
 
 ## Design notes
 
