@@ -1,0 +1,4 @@
+# Never commit private keys or signed certificates
+dev-user.key
+dev-user.crt
+*.pem
