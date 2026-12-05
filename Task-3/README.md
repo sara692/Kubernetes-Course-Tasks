@@ -67,10 +67,10 @@ The private key `dev-user.key` and the certificate `dev-user.crt` are **not** up
 ## Screenshots
 
 ### 1. Cluster: 3 nodes Ready and Calico
-![cluster](images/01-cluster.png)
+![cluster](images/31.png)
 
 ### 2. task3 images loaded into minikube
-![images](images/02-images.png)
+![images](images/31.png)
 
 ### 3. Certificate request approved and issued
 ![csr](images/03-csr.png)
