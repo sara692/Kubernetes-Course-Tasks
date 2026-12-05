@@ -2,23 +2,23 @@
 
 ## Implementer Details
 
-| Field  | Details                                  |
-| ------ | ---------------------------------------- |
-| Name   | `<YOUR FULL NAME>`                       |
-| GitHub | `<YOUR GITHUB USERNAME>`                 |
-| Email  | `<YOUR EMAIL>`                           |
-| Course | Kubernetes Course - MLOps MENA Community |
-| Task   | Task Session 3                           |
-| Date   | `<DATE>`                                 |
+| Field    | Details                                  |
+|----------|------------------------------------------|
+| Name     | `<YOUR FULL NAME>`                       |
+| GitHub   | `<YOUR GITHUB USERNAME>`                 |
+| Email    | `<YOUR EMAIL>`                           |
+| Course   | Kubernetes Course - MLOps MENA Community |
+| Task     | Task Session 3                           |
+| Date     | `<DATE>`                                 |
 
 ## Environment
 
-| Item       | Value                                       |
-| ---------- | ------------------------------------------- |
-| Cloud      | AWS EC2 (us-east-1), m7i-flex.large, Ubuntu |
-| Kubernetes | minikube (Docker driver), 3 nodes, Calico   |
-| Ingress    | NGINX Ingress Controller (minikube addon)   |
-| Tools      | Docker, kubectl, minikube, Helm, openssl    |
+| Item           | Value                                              |
+|----------------|----------------------------------------------------|
+| Cloud          | AWS EC2 (us-east-1), m7i-flex.large, Ubuntu        |
+| Kubernetes     | minikube (Docker driver), 3 nodes, Calico          |
+| Ingress        | NGINX Ingress Controller (minikube addon)          |
+| Tools          | Docker, kubectl, minikube, Helm, openssl           |
 
 ## Description
 
@@ -42,14 +42,14 @@ NetworkPolicy mysql-allow-app: only app and MySQL Pods may reach port 3306
 
 ## Files
 
-| File / folder         | Content                                                         |
-| --------------------- | --------------------------------------------------------------- |
-| `namespace.yaml`      | Namespace `webapp-stack`                                        |
-| `create-user.sh`      | Creates the key, the CSR, approves it and saves the certificate |
-| `csr.yaml`            | The CertificateSigningRequest for `dev-user`                    |
-| `rbac.yaml`           | Role, RoleBinding, ClusterRole, ClusterRoleBinding              |
-| `setup-kubeconfig.sh` | Adds cluster `k8s-lab`, user and context `dev-user@k8s-lab`     |
-| `webapp-stack/`       | The Helm chart (`Chart.yaml`, `values.yaml`, `templates/`)      |
+| File / folder             | Content                                                          |
+|---------------------------|------------------------------------------------------------------|
+| `namespace.yaml`          | Namespace `webapp-stack`                                         |
+| `create-user.sh`          | Creates the key, the CSR, approves it and saves the certificate  |
+| `csr.yaml`                | The CertificateSigningRequest for `dev-user`                     |
+| `rbac.yaml`               | Role, RoleBinding, ClusterRole, ClusterRoleBinding               |
+| `setup-kubeconfig.sh`     | Adds cluster `k8s-lab`, user and context `dev-user@k8s-lab`      |
+| `webapp-stack/`           | The Helm chart (`Chart.yaml`, `values.yaml`, `templates/`)       |
 
 The private key `dev-user.key` and the certificate `dev-user.crt` are **not** uploaded.
 
@@ -67,71 +67,54 @@ The private key `dev-user.key` and the certificate `dev-user.crt` are **not** up
 ## Screenshots
 
 ### 1. Cluster: 3 nodes Ready and Calico
-
-![alt text](image-4.png)
+![cluster](images/01-cluster.png)
 
 ### 2. task3 images loaded into minikube
-
-![alt text](image-5.png)
+![images](images/02-images.png)
 
 ### 3. Certificate request approved and issued
-
-![alt text](image-6.png)
+![csr](images/03-csr.png)
 
 ### 4. Role and bindings, and permission tests
-
-![alt text](image-7.png)
+![rbac](images/04-rbac.png)
 
 ### 5. kubeconfig context and `auth whoami`
-
-![alt text](image-8.png)
+![kubeconfig](images/05-kubeconfig.png)
 
 ### 6. `helm lint` and `helm template`
-
-![alt text](image-9.png)
+![helm-lint](images/06-helm-lint.png)
 
 ### 7. Pods running after `helm install`
-
-![alt text](image-11.png)
+![pods](images/07-pods.png)
 
 ### 8. `helm list` and `helm status`
-
-![alt text](image-10.png)
+![helm-status](images/08-helm-status.png)
 
 ### 9. Identity and rights (checks 1 to 3)
-
-![alt text](image-12.png)
+![identity](images/09-identity.png)
 
 ### 10. Objects (check 5)
-
 ![objects](images/10-objects.png)
 
 ### 11. Replicas and images (check 6)
-
 ![deployments](images/11-deployments.png)
 
 ### 12. Data folders on `minikube-m02` (check 7)
-
 ![folders](images/12-folders.png)
 
 ### 13. Replication and read-only replica (checks 8 and 9)
-
 ![replication](images/13-replication.png)
 
 ### 14. App configuration and `/api/info` (checks 10 and 11)
-
 ![config](images/14-config-info.png)
 
 ### 15. Write and read through the Ingress (check 12)
-
 ![write-read](images/15-write-read.png)
 
 ### 16. NetworkPolicy: app connects, other Pod times out (checks 13 and 14)
-
 ![netpol](images/16-netpol.png)
 
 ### 17. Helm upgrade to 3 replicas (check 15)
-
 ![upgrade](images/17-upgrade.png)
 
 ## Design notes
@@ -146,20 +129,20 @@ The private key `dev-user.key` and the certificate `dev-user.crt` are **not** up
 
 ## Result
 
-| #   | Check               | Result                                                                    |
-| --- | ------------------- | ------------------------------------------------------------------------- |
-| 1   | Identity            | `dev-user`, group `webapp-devs`                                           |
-| 2   | Rights inside       | `yes`, `yes`                                                              |
-| 3   | No rights outside   | `get nodes` Forbidden                                                     |
-| 4   | Release             | `webapp`, `deployed`                                                      |
-| 5   | Objects             | 3 Deployments, 3 Services, PVC, Secret, ConfigMap, Ingress, NetworkPolicy |
-| 6   | Replicas and images | `webapp-api 2/2`, `mysql-write 1/1`, `mysql-read 2/2`, tag `task3`        |
-| 7   | Folders             | `read`, `write`, one folder per read Pod                                  |
-| 8   | Replication         | `Replica_IO_Running: Yes`, `Replica_SQL_Running: Yes`                     |
-| 9   | Read-only replica   | `ERROR 1290 ... --super-read-only`                                        |
-| 10  | App config          | `MYSQL_WRITE_HOST`, `MYSQL_READ_HOST`, no `MYSQL_HOST`                    |
-| 11  | App info            | version `task3`, write `read_only: 0`, read `read_only: 1`                |
-| 12  | Write / read        | written to `mysql-write-...`, served by `mysql-read-...`                  |
-| 13  | App reaches MySQL   | `connected`                                                               |
-| 14  | Others blocked      | timeout                                                                   |
-| 15  | Helm values         | `webapp-api 3/3` after upgrade; rollback to `2/2`                         |
+| #  | Check                 | Result |
+|----|-----------------------|--------|
+| 1  | Identity              | `dev-user`, group `webapp-devs` |
+| 2  | Rights inside         | `yes`, `yes` |
+| 3  | No rights outside     | `get nodes` Forbidden |
+| 4  | Release               | `webapp`, `deployed` |
+| 5  | Objects               | 3 Deployments, 3 Services, PVC, Secret, ConfigMap, Ingress, NetworkPolicy |
+| 6  | Replicas and images   | `webapp-api 2/2`, `mysql-write 1/1`, `mysql-read 2/2`, tag `task3` |
+| 7  | Folders               | `read`, `write`, one folder per read Pod |
+| 8  | Replication           | `Replica_IO_Running: Yes`, `Replica_SQL_Running: Yes` |
+| 9  | Read-only replica     | `ERROR 1290 ... --super-read-only` |
+| 10 | App config            | `MYSQL_WRITE_HOST`, `MYSQL_READ_HOST`, no `MYSQL_HOST` |
+| 11 | App info              | version `task3`, write `read_only: 0`, read `read_only: 1` |
+| 12 | Write / read          | written to `mysql-write-...`, served by `mysql-read-...` |
+| 13 | App reaches MySQL     | `connected` |
+| 14 | Others blocked        | timeout |
+| 15 | Helm values           | `webapp-api 3/3` after upgrade; rollback to `2/2` |
