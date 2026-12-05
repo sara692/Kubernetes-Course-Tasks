@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: {{ .Values.storage.pv.name }}
+spec:
+  capacity:
+    storage: {{ .Values.storage.pv.size }}
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: {{ .Values.storage.pv.storageClassName }}
+  persistentVolumeReclaimPolicy: Retain
+  hostPath:
+    path: {{ .Values.storage.pv.hostPath }}
+    type: DirectoryOrCreate
+  # A hostPath folder exists on one node only, so every Pod that uses this
+  # volume (all 3 MySQL Pods) must run on that node.
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values:
+                - {{ .Values.storage.pv.nodeName }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Values.storage.pvc.name }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: {{ .Values.storage.pv.storageClassName }}
+  volumeName: {{ .Values.storage.pv.name }}
+  resources:
+    requests:
+      storage: {{ .Values.storage.pvc.size }}
