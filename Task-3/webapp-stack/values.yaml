@@ -1,0 +1,50 @@
+# Every value below is used in templates/ as {{ .Values.<path> }}
+
+app:                       # Deployment + Service "webapp-api"
+  replicaCount: 2
+  image:
+    repository: webapp-api
+    tag: task3
+    pullPolicy: IfNotPresent
+
+mysqlWrite:                # Deployment + Service "mysql-write" (writes)
+  replicaCount: 1
+  image:
+    repository: webapp-mysql
+    tag: task3
+    pullPolicy: IfNotPresent
+
+mysqlRead:                 # Deployment + Service "mysql-read" (reads)
+  replicaCount: 2
+  image:
+    repository: webapp-mysql
+    tag: task3
+    pullPolicy: IfNotPresent
+
+storage:
+  pv:
+    name: mysql-pv
+    size: 2Gi
+    hostPath: /data/webapp-mysql
+    nodeName: minikube-m02          # the node that holds the hostPath folder
+    storageClassName: manual
+  pvc:
+    name: mysql-pvc
+    size: 2Gi
+
+config:                    # ConfigMap "webapp-config"
+  appTitle: "hello in MLOPS MENA COMMUNITY"
+  appEnv: dev
+  database: webapp
+  mysqlPort: "3306"        # keep it: Kubernetes also injects service variables
+
+mysql:                     # Secret "mysql-secret"
+  auth:
+    rootPassword: rootpass123
+    appUser: webapp
+    appPassword: webapp123
+    replicationUser: repl
+    replicationPassword: repl123
+
+ingress:
+  className: nginx
