@@ -61,10 +61,31 @@ Kubernetes-Course-Tasks/
 │   ├── README.md
 │   ├── namespace.yaml
 │   ├── deployment.yaml
+│   └── images/
 ├── Task-2/
-└── ...
+│   ├── README.md
+│   ├── namespace.yaml
+│   ├── secret.yaml
+│   ├── configmap.yaml
+│   ├── pv-pvc.yaml
+│   ├── mysql.yaml
+│   ├── webapp.yaml
+│   ├── ingress.yaml
+│   └── images/
+└── Task-3/
+    ├── README.md
+    ├── namespace.yaml
+    ├── rbac.yaml
+    ├── create-user.sh
+    ├── csr.yaml
+    ├── setup-kubeconfig.sh
+    ├── .gitignore
+    ├── webapp-stack/
+    │   ├── Chart.yaml
+    │   ├── values.yaml
+    │   └── templates/
+    └── images/
 ```
-
 
 - The same cluster is reused across tasks.
 - After stopping and starting the EC2 instance, run `sudo swapon /swapfile` and then `minikube start`.
