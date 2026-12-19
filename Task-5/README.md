@@ -57,7 +57,7 @@
 All images are in the `images/` folder.
 
 ### Argo CD UI: `webapp` is Synced and Healthy (Screenshot 11)
-![Screenshot 11](images/Screenshot%2011.png)
+![Screenshot 11](images/Screenshot%2011.PNG)
 
 ### Zero-downtime release: loop with no `FAILED` line (Screenshot 9)
 ![Screenshot 9](images/Screenshot%209.PNG)
