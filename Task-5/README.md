@@ -60,28 +60,27 @@ All images are in the `images/` folder.
 ![Screenshot 11](images/Screenshot%2011.png)
 
 ### Zero-downtime release: loop with no `FAILED` line (Screenshot 9)
-![Screenshot 9](images/Screenshot%209.png)
+![Screenshot 9](images/Screenshot%209.PNG)
 
 ### Zero-downtime release: Pods rolling one at a time (Screenshot 10)
-![Screenshot 10](images/Screenshot%2010.png)
+![Screenshot 10](images/Screenshot%2010.PNG)
 
 ### Self-heal: 5 replicas reverted to 2 (Screenshot 12)
-![Screenshot 12](images/Screenshot%2012.png)
+![Screenshot 12](images/Screenshot%2012.PNG)
 
 ### Rollback with `git revert` (Screenshot 13)
-![Screenshot 13](images/Screenshot%2013.png)
+![Screenshot 13](images/Screenshot%2013.PNG)
 
 ### Node drain respecting the PDB (Screenshot 14)
-![Screenshot 14](images/Screenshot%2014.png)
+![Screenshot 14](images/Screenshot%2014.PNG)
 
 ### Loop during the drain, still no `FAILED` (Screenshot 15)
-![Screenshot 15](images/Screenshot%2015.png)
+![Screenshot 15](images/Screenshot%2015.PNG)
 
-### Verification checks (Screenshots 16 to 19)
-![Screenshot 16](images/Screenshot%2016.png)
-![Screenshot 17](images/Screenshot%2017.png)
-![Screenshot 18](images/Screenshot%2018.png)
-![Screenshot 19](images/Screenshot%2019.png)
+### Verification checks (Screenshots 16 and 17)
+![Screenshot 16](images/Screenshot%2016.PNG)
+![Screenshot 17](images/Screenshot%2017.PNG)
+
 
 ## Repository structure
 ```
@@ -93,5 +92,5 @@ Task-5/
 │   ├── dev-values.yaml
 │   ├── application.yaml
 │   └── templates/ (webapp-api, mysql-write, mysql-read, pdb)
-└── images/   (Screenshot 9.png ... Screenshot 19.png)
+└── images/   (Screenshot 9.png ... Screenshot 17.png)
 ```
