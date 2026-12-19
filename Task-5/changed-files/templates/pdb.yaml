@@ -1,0 +1,13 @@
+# Limits VOLUNTARY disruptions (kubectl drain, node upgrades): a drain waits
+# instead of evicting the last ready webapp-api Pod. It does not protect
+# against a node crash.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: webapp-api
+  namespace: {{ .Release.Namespace }}
+spec:
+  minAvailable: {{ .Values.app.pdb.minAvailable }}
+  selector:
+    matchLabels:
+      app: webapp-api
