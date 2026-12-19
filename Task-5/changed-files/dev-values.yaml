@@ -1,0 +1,7 @@
+# Only what differs for the dev environment.
+# Step 6 starts on the OLD image, so the release in Step 10 is a real change.
+# Step 10 changes these two lines to:  tag: task5   and   readinessPath: /ready
+app:
+  image:
+    tag: task3
+  readinessPath: /health      # task3 has no /ready

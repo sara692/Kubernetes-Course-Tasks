@@ -1,0 +1,24 @@
+# Replace YOUR-GITHUB-USERNAME before you commit.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: webapp
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/YOUR-GITHUB-USERNAME/webapp-gitops.git
+    targetRevision: main
+    path: charts/webapp-stack
+    helm:
+      releaseName: webapp
+      # Paths are relative to the chart folder (path), so ../../ goes back to the repo root.
+      valueFiles:
+        - ../../environments/dev/values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: webapp-stack
+  syncPolicy:
+    automated:
+      prune: true        # objects removed from Git are removed from the cluster
+      selfHeal: true     # a manual change in the cluster is reverted to what Git says
