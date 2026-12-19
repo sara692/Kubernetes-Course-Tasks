@@ -60,7 +60,7 @@ All images are in the `images/` folder.
 ![Screenshot 11](images/Screenshot%2011.PNG)
 
 ### Zero-downtime release: loop with no `FAILED` line (Screenshot 9)
-![Screenshot 9](images/Screenshot%209.PNG)
+![Screenshot 9](images/Screenshot%2009.PNG)
 
 ### Zero-downtime release: Pods rolling one at a time (Screenshot 10)
 ![Screenshot 10](images/Screenshot%2010.PNG)
