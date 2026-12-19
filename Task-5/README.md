@@ -1,10 +1,10 @@
 # Task 5: Health Checks, Zero-Downtime Releases & GitOps with Argo CD
 
 ## Implementer
-| | |
-|---|---|
+| Field    | Details                                  |
+|----------|------------------------------------------|
 | Name | Sara Ibrahim Mohamed Omran |
-| GitHub | [YOUR-GITHUB-USERNAME](https://github.com/sara692) |
+| GitHub | https://github.com/sara692 |
 | Email | saraomran433@gmail.com |
 | Date | 19 12 2026 |
 
